@@ -80,6 +80,12 @@ def main():
             continue
         p = os.path.join(BLOG, d['ファイル']) if not os.path.isabs(d['ファイル']) else d['ファイル']
         s = open(p, encoding='utf-8').read()
+        # 「今の文」が短すぎると、記事の先頭（設定欄）など別の場所を書き換えてしまう（2026-12-04に発生）
+        if len(d['今の文'].strip()) < 10:
+            print(f"⚠️  戻せませんでした（目印の文が短すぎます。手で戻してください）: {os.path.basename(p)}")
+            print(f"    戻す文: {d['復活後の文'].strip()[:60]}")
+            nokori.append(d)
+            continue
         if d['今の文'] not in s:
             print(f"⚠️  戻せませんでした（文が見つかりません）: {os.path.basename(p)}")
             print(f"    探した文: {d['今の文'][:46].strip()}")

@@ -40,6 +40,11 @@ def frame(head, body):
     im=Image.alpha_composite(Image.alpha_composite(im.convert("RGBA"),band),txt).convert("RGB")
     print(f"  {body.splitlines()[0]}: 文字の下端{text_bottom} 帯{BAND_TOP}〜{text_bottom+BAND_PAD}")
     return im
+# 使い方: python3 reel/make_reel.py 出力フォルダ [設定.json]
+# 設定.json: {"cover": "static/images/xxx.png", "sec": 2.9, "slides": [["見出し","本文\n改行"], ...]}
+if len(sys.argv)>2:
+    import json; cfg=json.load(open(sys.argv[2]))
+    COVER=cfg["cover"]; SLIDES=[tuple(x) for x in cfg["slides"]]; SEC=cfg.get("sec",SEC)
 out=sys.argv[1]; os.makedirs(out,exist_ok=True); tmp=os.path.join(out,"_frames"); os.makedirs(tmp,exist_ok=True)
 for i,(h,b) in enumerate(SLIDES): frame(h,b).save(f"{tmp}/{i}.png")
 frame(*SLIDES[0]).save(f"{out}/cover.jpg",quality=92)
