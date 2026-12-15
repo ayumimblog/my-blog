@@ -1,0 +1,41 @@
+{{- /* PaperModの home_info.html を上書き（2026-12-15）。
+     元のあいさつ欄はそのまま、下に「お悩み別・役に立つ記事」を足した。
+     記事の一覧は data/osusume.yaml で管理する。 */ -}}
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end -}}
+
+{{- with hugo.Data.osusume }}
+<section class="osusume" aria-labelledby="osusume-title">
+    <h2 id="osusume-title" class="osusume-title">🔖 お悩み別・役に立つ記事</h2>
+    <p class="osusume-lead">日記のほかに、実際にやってみて分かったことをまとめた記事もあります。</p>
+    <div class="osusume-groups">
+    {{- range .groups }}
+        <div class="osusume-group">
+            <h3 class="osusume-group-name">{{ .name }}</h3>
+            <ul>
+            {{- range .items }}
+                {{- $p := site.GetPage (printf "/posts/%s" .slug) }}
+                {{- if and $p (not $p.Draft) }}
+                <li><a href="{{ $p.RelPermalink }}">{{ .label }}</a></li>
+                {{- else }}
+                {{- warnf "osusume.yaml: 記事が見つからないか下書きです: %s" .slug }}
+                {{- end }}
+            {{- end }}
+            </ul>
+        </div>
+    {{- end }}
+    </div>
+</section>
+{{- end -}}

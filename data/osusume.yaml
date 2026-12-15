@@ -1,0 +1,40 @@
+# トップページの「お悩み別・役に立つ記事」（2026-12-15作成）
+# AdSense対策：日記中心のブログでも、役立つ記事へすぐ行けるようにする入り口。
+#
+# 入れ替え方：slug（content/posts/ のファイル名から .md を取ったもの）と、
+# 表示する短い名前（label）を書き換えるだけ。
+# 記事が見つからない（下書き・名前違い）ときは表示されず、ビルド時に警告が出る。
+# noindex（検索に出さない）記事は入れないこと。
+
+groups:
+  - name: "📚 学校・勉強"
+    items:
+      - slug: jinan-shukudai-iyaiya-hanashiai
+        label: "小1が宿題で泣く。理由は「悔しい」だった"
+      - slug: dokusho-kansobun-support
+        label: "読書感想文の親サポート（小1と小4）"
+      - slug: tyonan-bungu-review
+        label: "小学生のシャープペンはどれがいい？"
+
+  - name: "📱 スマホ・ゲーム"
+    items:
+      - slug: shogakusei-sumaho-keiyaku
+        label: "小学生のスマホは月600円に。親子の6つの約束"
+      - slug: roblox-ban-taisho
+        label: "ロブロックスでBANされたらどうなる？"
+
+  - name: "🏠 暮らし・お出かけ"
+    items:
+      - slug: tyojo-mongen-list
+        label: "小学生が門限を守らない。原因は時計だった"
+      - slug: poolbag-erabikata
+        label: "小学生のプールバッグの選び方"
+      - slug: izu-crystal-geihinkan
+        label: "伊豆クリスタル迎賓館に22人で泊まったレビュー"
+
+  - name: "📝 手続き・介護"
+    items:
+      - slug: etax-sumaho-browser
+        label: "確定申告をスマホでやって進めなかった原因"
+      - slug: kaigohoken-mae-tsuin-tsukisoi
+        label: "介護保険が使えない時期の4つの選択肢（訪問看護師）"

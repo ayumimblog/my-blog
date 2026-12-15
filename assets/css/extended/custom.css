@@ -312,3 +312,67 @@ main h3 {
   margin-bottom: 0.5rem !important;
   color: var(--dm-accent-text) !important;
 }
+
+/* ===== トップページ「お悩み別・役に立つ記事」（2026-12-15） ===== */
+body.list main.main > .osusume,
+.osusume {
+  grid-column: 1 / -1 !important;
+  background: var(--entry);
+  border: 1px solid var(--dm-soft-border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem !important;
+  margin: 0 0 1.5rem;
+}
+.osusume .osusume-title,
+main .osusume h2.osusume-title {
+  font-size: 1.25rem !important;
+  margin: 0 0 0.3rem !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  color: var(--primary) !important;
+}
+.osusume .osusume-lead {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin: 0 0 1rem;
+}
+.osusume .osusume-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 2rem;
+}
+@media (min-width: 768px) {
+  .osusume .osusume-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.osusume .osusume-group-name,
+main .osusume h3.osusume-group-name {
+  font-size: 0.95rem !important;
+  margin: 0 0 0.3rem !important;
+  padding: 0 0 0.2rem !important;
+  background: none !important;
+  border: none !important;
+  border-bottom: 2px solid var(--dm-accent) !important;
+  color: var(--dm-accent-strong) !important;
+}
+.osusume ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.osusume li {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0.25rem 0;
+}
+.osusume a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--dm-soft-border);
+  text-underline-offset: 3px;
+}
+.osusume a:hover {
+  color: var(--dm-accent-text);
+  text-decoration-color: var(--dm-accent);
+}
