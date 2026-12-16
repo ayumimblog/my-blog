@@ -57,6 +57,10 @@ def main():
         if not mo or not da:
             continue
         dt = date(today.year, mo, da)
+        # 年をまたぐ予約（12月に1月分を入れた場合）は来年として扱う（2026-12-16追加）
+        # 半年以上前の日付になるものは、過去の予約ではなく来年の予約とみなす
+        if dt < today and (today - dt).days > 180:
+            dt = date(today.year + 1, mo, da)
         if dt < today:
             continue
         art = ''
