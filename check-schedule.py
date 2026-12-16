@@ -79,6 +79,7 @@ def main():
         print('これから公開予定の予約はありません')
         return 0
 
+    rows.sort()
     print('これからの公開予約')
     for s, w, art, ng in rows:
         mark = '  ★ skip-dates.txt に書いてください' if ng else ''
